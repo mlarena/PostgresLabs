@@ -1,0 +1,16 @@
+dba1_01_tools_install
+dba1_02_tools_psql
+dba1_03_tools_configuration
+dba1_04_arch_general
+dba1_05_arch_mvcc_overview
+dba1_06_arch_vacuum_overview
+dba1_07_arch_wal_overview
+dba1_08_data_databases
+dba1_09_data_catalog
+dba1_10_data_tablespaces
+dba1_11_data_lowlevel
+dba1_12_admin_monitoring
+dba1_13_access_overview
+dba1_14_backup_overview
+dba1_15_replica_overview_physical
+dba1_16_replica_overview_logical
