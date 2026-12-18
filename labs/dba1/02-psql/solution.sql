@@ -1,0 +1,24 @@
+-- Reference commands for dba1/02 Использование psql.
+-- PostgreSQL 16. Review before running: several statements change the cluster.
+-- Run piece by piece. Do not execute a whole file if it contains ALTER SYSTEM
+-- or a second-cluster restore.
+
+-- ~/.psqlrc
+-- \setenv PSQL_PAGER 'less -XS'
+-- \set PROMPT1 '%n@%/%R%x%# '
+-- \set PROMPT2 '%n@%/%R%x%# '
+-- \timing on
+--
+-- Aborted transaction:
+--   BEGIN;
+--   CREATE TABLE lab_psql(id int);
+--   INSERTINTO lab_psql VALUES (1);          -- syntax error
+--   INSERT INTO lab_psql VALUES (1);         -- rejected until END
+--   ROLLBACK;
+-- With savepoints managed by psql:
+--   \set ON_ERROR_ROLLBACK on
+--   BEGIN;
+--   CREATE TABLE lab_psql(id int);
+--   INSERTINTO lab_psql VALUES (1);
+--   INSERT INTO lab_psql VALUES (1);
+--   COMMIT;

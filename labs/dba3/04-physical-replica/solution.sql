@@ -1,0 +1,11 @@
+-- Reference commands for dba3/04 Физическая репликация.
+-- PostgreSQL 16. Review before running: several statements change the cluster.
+-- Run piece by piece. Do not execute a whole file if it contains ALTER SYSTEM
+-- or a second-cluster restore.
+
+-- pg_basebackup -R --create-slot --slot=lab_replica --checkpoint=fast
+-- synchronous_standby_names = '"application name of the standby"'
+-- Stopping that standby blocks COMMIT while synchronous_commit = on.
+-- max_standby_streaming_delay = 0 cancels conflicting queries immediately.
+-- hot_standby_feedback = on keeps tuples alive on the primary instead.
+-- A retained slot pins WAL: watch pg_replication_slots.restart_lsn.

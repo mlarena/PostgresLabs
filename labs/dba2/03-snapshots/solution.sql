@@ -1,0 +1,11 @@
+-- Reference commands for dba2/03 Снимки данных.
+-- PostgreSQL 16. Review before running: several statements change the cluster.
+-- Run piece by piece. Do not execute a whole file if it contains ALTER SYSTEM
+-- or a second-cluster restore.
+
+-- pg_current_snapshot() returns xmin:xmax:xip-list
+-- A row is visible when xmin is committed and not in the snapshot, and xmax
+-- is blank, aborted, or still in progress relative to the snapshot.
+-- STABLE function reuses the outer snapshot. VOLATILE on read committed
+-- takes a new snapshot for the inner statement.
+-- SELECT pg_export_snapshot(); then SET TRANSACTION SNAPSHOT '...' in another session.

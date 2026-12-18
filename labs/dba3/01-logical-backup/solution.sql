@@ -1,0 +1,12 @@
+-- Reference commands for dba3/01 Логическое резервирование.
+-- PostgreSQL 16. Review before running: several statements change the cluster.
+-- Run piece by piece. Do not execute a whole file if it contains ALTER SYSTEM
+-- or a second-cluster restore.
+
+-- pg_dumpall --globals-only -f /tmp/lab_globals.sql
+-- pg_dump -Fd -j 2 -f /tmp/lab_db1 lab_db1
+-- Identity trap:
+--   CREATE TABLE lab_ident(id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY, s text);
+--   COPY lab_ident (id, s) FROM STDIN;  ... explicit ids ...
+--   INSERT INTO lab_ident(s) VALUES ('next');  -- duplicate key
+--   SELECT setval(pg_get_serial_sequence('lab_ident','id'), max(id)) FROM lab_ident;

@@ -1,0 +1,16 @@
+-- Reference commands for dba1/10 Табличные пространства.
+-- PostgreSQL 16. Review before running: several statements change the cluster.
+-- Run piece by piece. Do not execute a whole file if it contains ALTER SYSTEM
+-- or a second-cluster restore.
+
+-- sudo -u postgres mkdir -p /var/lib/postgresql/ts_lab && chmod 700 ...
+-- CREATE TABLESPACE lab_ts LOCATION '/var/lib/postgresql/ts_lab';
+-- ALTER DATABASE template1 SET TABLESPACE lab_ts;   -- no other sessions on template1
+-- CREATE DATABASE lab_ts_db;
+-- SELECT spcname FROM pg_tablespace WHERE oid =
+--   (SELECT dattablespace FROM pg_database WHERE datname = 'lab_ts_db');
+-- symlink: $PGDATA/pg_tblspc/<oid>
+-- ALTER DATABASE template1 SET TABLESPACE pg_default;
+-- DROP DATABASE lab_ts_db; DROP TABLESPACE lab_ts;
+-- ALTER TABLESPACE pg_default SET (random_page_cost = 1.1);
+-- ALTER TABLESPACE pg_default RESET (random_page_cost);
