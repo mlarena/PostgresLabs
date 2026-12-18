@@ -2,7 +2,6 @@
 
 | Модуль | Тема | Конспект | Каталог |
 | --- | --- | --- | --- |
-
 | DBA1 | 01. Установка и управление сервером | `info/dba1_01_tools_install.txt` | `labs/dba1/01-install` |
 | DBA1 | 02. Использование psql | `info/dba1_02_tools_psql.txt` | `labs/dba1/02-psql` |
 | DBA1 | 03. Конфигурирование сервера | `info/dba1_03_tools_configuration.txt` | `labs/dba1/03-configuration` |

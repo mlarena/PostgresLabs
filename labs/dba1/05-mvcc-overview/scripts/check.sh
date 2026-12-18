@@ -19,11 +19,11 @@ run_case() {
     local expected="$2"
     local dir
     dir="$(mktemp -d)"
-    "${PSQL[@]}" -d "${DB}" >"${dir}/a.out" 2>"${dir}/a.err" <<SQL &
+    "${PSQL[@]}" -d "${DB}" -At >"${dir}/a.out" 2>"${dir}/a.err" <<SQL &
 BEGIN ISOLATION LEVEL ${level};
-SELECT count(*) AS before FROM t;
+SELECT count(*) FROM t;
 SELECT pg_sleep(2);
-SELECT count(*) AS after FROM t;
+SELECT count(*) FROM t;
 COMMIT;
 SQL
     local apid=$!
@@ -31,7 +31,7 @@ SQL
     "${PSQL[@]}" -d "${DB}" -c "DELETE FROM t;"
     wait "${apid}"
     local after
-    after="$(awk '/^ after$/{getline; gsub(/ /,""); print; exit}' "${dir}/a.out")"
+    after="$(awk 'NF { last=$0 } END { print last }' "${dir}/a.out")"
     if [ "${after}" != "${expected}" ]; then
         echo "ERROR: ${level} saw '${after}' rows, expected ${expected}." >&2
         cat "${dir}/a.out" "${dir}/a.err" >&2
@@ -40,7 +40,7 @@ SQL
     fi
     echo "OK: ${level} second read returned ${after}."
     rm -rf "${dir}"
-    "${PSQL[@]}" -d "${DB}" -c "TRUNCATE t; INSERT INTO t VALUES (42);"
+    "${PSQL[@]}" -d "${DB}" -At -c "TRUNCATE t; INSERT INTO t VALUES (42);" >/dev/null
 }
 
 run_case "READ COMMITTED" "0"

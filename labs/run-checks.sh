@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "${ROOT}/labs/lib/pg-lab.sh"
 require_server
 
-MUTATING="05-mvcc-overview 09-catalog 11-lowlevel"
+MUTATING="05-mvcc-overview 09-catalog 11-lowlevel 12-monitoring 15-extensions"
 
 fail=0
 pass=0
@@ -45,7 +45,8 @@ while IFS= read -r file; do
     fi
 done < <(find "${ROOT}/labs" -name check.sql | sort)
 
-echo "passed=${pass} failed=${fail}"
+echo "sql_passed=${pass} sql_failed=${fail}"
+echo "Scenario scripts are labs/*/*/scripts/run.sh (not check.sql)."
 if [ "${fail}" -ne 0 ]; then
     exit 1
 fi
